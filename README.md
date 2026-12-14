@@ -10,7 +10,7 @@ Entry for the make.fun bounty [Bitcoin Next Friday: One Number, One Reason](http
 price call with a single market reason to `entry.txt` in
 `MAKEFUN_OUTPUT_DIR` (default `/output`), with no trailing newline:
 
-> Bitcoin $48,780 on Friday 18 Dec: BoJ's hike is unanimous among 70 Reuters economists, so Friday brings relief from the carry overhang, not a fresh shock.
+> Bitcoin $48,780 on Friday 18 Dec: all 70 Reuters economists expect BoJ's hike, so shorts braced for a carry shock cover when Friday brings no surprise.
 
 Run it with:
 

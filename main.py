@@ -2,10 +2,10 @@
 
 Reference print checked while building: Coinbase BTC-USD traded at
 47,357.50 on 2026-12-14T01:49:14Z. The call below is a competition
-entry text, not investment advice. Its single mechanism is relief:
-a Bank of Japan hike every polled economist expects is a known
-quantity by Friday, so the carry-trade overhang lifts instead of
-tightening into a fresh shock.
+entry text, not investment advice. Its single mechanism is
+positioning: all 70 polled Reuters economists expect the Bank of
+Japan hike, so shorts braced for a carry shock cover when Friday
+brings no surprise.
 """
 
 import os
@@ -17,9 +17,9 @@ DATE_LABEL = "Friday 18 Dec"
 DIRECTION = "up"
 
 TEXT = (
-    "Bitcoin $48,780 on Friday 18 Dec: BoJ's hike is unanimous among "
-    "70 Reuters economists, so Friday brings relief from the carry "
-    "overhang, not a fresh shock."
+    "Bitcoin $48,780 on Friday 18 Dec: all 70 Reuters economists "
+    "expect BoJ's hike, so shorts braced for a carry shock cover "
+    "when Friday brings no surprise."
 )
 
 
@@ -34,13 +34,17 @@ def check_consistency() -> None:
     assert "\n" not in TEXT, "entry is a single line"
     assert "%" not in TEXT, "target is a dollar figure, not a percent"
     assert "–" not in TEXT and "—" not in TEXT, "no range dash"
-    assert "70 Reuters economists" in TEXT, "consensus count stays explicit"
+    assert "all 70 Reuters economists expect BoJ's hike" in TEXT, (
+        "unanimous consensus stays explicit and grammatical"
+    )
     lowered = TEXT.lower()
     for hedge in ("maybe", "could go either", "on the other hand", "moon"):
         assert hedge not in lowered, f"no hedge or hype: {hedge}"
     if DIRECTION == "up":
         assert TARGET_USD > REFERENCE_USD, "up call must sit above reference"
-        assert "relief from the carry overhang" in TEXT
+        # Positioning mechanism, not bare relief: braced shorts cover.
+        assert "shorts braced for a carry shock cover" in TEXT
+        assert TEXT.endswith("when Friday brings no surprise.")
     elif DIRECTION == "down":
         assert TARGET_USD < REFERENCE_USD, "down call must sit below reference"
     else:
